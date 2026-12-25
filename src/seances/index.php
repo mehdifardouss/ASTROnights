@@ -30,6 +30,7 @@ $seances = $result->fetchAll(PDO::FETCH_ASSOC);
     <meta name="description" content="ASTRO★NIGHT - Une expérience astronomique inoubliable sous les étoiles.">
     <title>ASTRO★NIGHT — Explorez l'infini</title>
 
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -51,7 +52,18 @@ $seances = $result->fetchAll(PDO::FETCH_ASSOC);
             <a href="#apropos">À propos</a>
         </nav>
 
-        <a href="#reservation" class="nav-button">Réserver une séance <span>↗</span></a>
+        <div class="flex items-center gap-4">
+
+    <a href="#reservation" class="nav-button">
+        Réserver une séance <span>↗</span>
+    </a>
+
+    <a href="../login/login.php"
+       class="px-5 py-3 rounded-lg border border-violet-400/40 text-violet-300 text-sm font-semibold hover:bg-violet-500 hover:text-white transition duration-300">
+        Sign out
+    </a>
+
+</div>
     </header>
 
     <main>

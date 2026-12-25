@@ -1,0 +1,406 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080b18;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span:last-child {
+    color: #9b8cff;
+}
+
+.logo-icon {
+    color: #a99aff;
+    margin-right: 8px;
+}
+
+.back-link {
+    color: #a6a9bd;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #ffffff;
+}
+
+/* MAIN */
+
+.login-container {
+    min-height: calc(100vh - 145px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* VISUAL */
+
+.login-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 10%;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(8,11,24,0.25), rgba(8,11,24,0.65)),
+        linear-gradient(0deg, rgba(8,11,24,0.8), transparent),
+        url('../images/hero-observatory.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.visual-content {
+    position: relative;
+    z-index: 1;
+    max-width: 470px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #b8aaff;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #a99aff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #a99aff;
+}
+
+.visual-content h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.visual-content h1 span {
+    color: #a99aff;
+}
+
+.visual-content p {
+    color: #b6b9cc;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 380px;
+}
+
+.visual-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 70px;
+    color: #a6a9bd;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* FORM SECTION */
+
+.login-form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 10%;
+    background: #0b0f20;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 430px;
+}
+
+.form-label {
+    color: #a99aff;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.form-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34px;
+    margin: 20px 0 12px;
+}
+
+.form-heading p {
+    color: #9398ad;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* INPUTS */
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    color: #e2e3ed;
+    font-size: 13px;
+    margin-bottom: 11px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 55px;
+    padding: 0 17px;
+    border: 1px solid #272d43;
+    border-radius: 8px;
+    background: #11172a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input::placeholder {
+    color: #646b82;
+}
+
+.input-group input:focus {
+    border-color: #9b8cff;
+    box-shadow: 0 0 0 3px rgba(155,140,255,0.10);
+}
+
+.password-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.password-label label {
+    margin-bottom: 11px;
+}
+
+.password-label a {
+    color: #a99aff;
+    font-size: 11px;
+    margin-bottom: 11px;
+}
+
+/* REMEMBER */
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 30px;
+}
+
+.remember input {
+    accent-color: #9b8cff;
+}
+
+.remember label {
+    color: #a6a9bd;
+    font-size: 12px;
+}
+
+/* BUTTON */
+
+.login-button {
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #7765db, #a18bff);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(130,108,230,0.3);
+}
+
+/* SIGN UP */
+
+.signup-link {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.signup-link p {
+    color: #9297ac;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.signup-link a {
+    color: #a99aff;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.signup-link a:hover {
+    color: #ffffff;
+}
+
+/* SECURITY */
+
+.security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 45px;
+    color: #747b91;
+    font-size: 11px;
+}
+
+.security-note span {
+    color: #a99aff;
+    font-size: 17px;
+}
+
+/* REGISTER PAGE */
+
+.register-page .login-form-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.register-page .form-heading h2 {
+    font-size: 31px;
+    margin-top: 15px;
+}
+
+.register-page .form-heading p {
+    margin-bottom: 25px;
+}
+
+.register-page .input-group {
+    margin-bottom: 17px;
+}
+
+.register-page .security-note {
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+.footer {
+    min-height: 60px;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    color: #71778e;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-visual {
+        min-height: 420px;
+    }
+
+    .login-form-section {
+        padding: 70px 8%;
+    }
+
+    .register-page .login-form-section {
+        padding: 55px 8%;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .navbar {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .back-link {
+        font-size: 11px;
+    }
+
+    .login-visual {
+        min-height: 350px;
+        padding: 9%;
+    }
+
+    .visual-content h1 {
+        font-size: 44px;
+    }
+
+    .visual-footer {
+        gap: 12px;
+        font-size: 8px;
+    }
+
+    .form-heading h2 {
+        font-size: 28px;
+    }
+
+    .register-page .form-heading h2 {
+        font-size: 27px;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+}
