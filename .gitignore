@@ -1,2 +1,2 @@
 .env
-docker-compose.ymldocker compose up -d --build
+docker-compose.yml

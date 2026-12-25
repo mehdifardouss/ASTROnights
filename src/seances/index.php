@@ -1,6 +1,12 @@
 
 <?php
-echo'hello world'
+
+require_once __DIR__ . '/../config/database.php';
+
+$result = $pdo->query("SELECT * FROM seances");
+
+$seances = $result->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -109,73 +115,41 @@ echo'hello world'
         </section>
 
         <!-- SEANCES -->
-        <section class="sessions section-padding" id="seances">
-            <div class="section-heading">
-                <div>
-                    <p class="section-label">02 / PROGRAMME</p>
-                    <h2>Choisissez votre <em>voyage.</em></h2>
+        
+
+<div class="session-grid">
+    <?php foreach ($seances as $seance): ?>
+
+        <article class="session-card">
+
+            <div class="session-image">
+                <img src="../assets/images/gallery-telescope.jpg" alt="Observation au télescope">
+            </div>
+
+            <div class="session-info">
+                <div class="session-category">
+                    NIVEAU <?= $seance['niveau'] ?>
                 </div>
-                <p class="heading-description">
-                    Chaque séance est une nouvelle occasion
-                    de découvrir les secrets de notre univers.
-                </p>
-            </div>
 
-            <div class="session-grid">
+                <h3><?= $seance['titre'] ?></h3>
 
-                <article class="session-card">
-                    <div class="session-image">
-                        <img src="../assets/images/gallery-moon.jpg" alt="Observation de la lune">
-                        <span class="session-number">01</span>
-                    </div>
-                    <div class="session-info">
-                        <div class="session-category">OBSERVATION PLANÉTAIRE</div>
-                        <h3>À la découverte de la Lune</h3>
-                        <p>Explorez les cratères et les reliefs de notre satellite naturel.</p>
-                        <div class="session-meta">
-                            <span>Durée : 60 min</span>
-                            <span>À partir de 80 DH</span>
-                        </div>
-                        <a href="#reservation" class="session-link">Découvrir la séance <span>↗</span></a>
-                    </div>
-                </article>
+                <p><?= $seance['description'] ?></p>
 
-                <article class="session-card">
-                    <div class="session-image">
-                        <img src="../assets/images/gallery-galaxy.jpg" alt="Observation des galaxies">
-                        <span class="session-number">02</span>
-                    </div>
-                    <div class="session-info">
-                        <div class="session-category">ESPACE PROFOND</div>
-                        <h3>Voyage dans les galaxies</h3>
-                        <p>Partez à la découverte des nébuleuses et des galaxies lointaines.</p>
-                        <div class="session-meta">
-                            <span>Durée : 90 min</span>
-                            <span>À partir de 120 DH</span>
-                        </div>
-                        <a href="#reservation" class="session-link">Découvrir la séance <span>↗</span></a>
-                    </div>
-                </article>
+                <div class="session-meta">
+                    <span>Durée : <?= $seance['duree'] ?> min</span>
+                    <span><?= $seance['prix'] ?> DH</span>
+                </div>
 
-                <article class="session-card">
-                    <div class="session-image">
-                        <img src="../assets/images/gallery-telescope.jpg" alt="Observation au télescope">
-                        <span class="session-number">03</span>
-                    </div>
-                    <div class="session-info">
-                        <div class="session-category">INITIATION ASTRONOMIQUE</div>
-                        <h3>Les secrets du cosmos</h3>
-                        <p>Apprenez à utiliser un télescope et à reconnaître les constellations.</p>
-                        <div class="session-meta">
-                            <span>Durée : 75 min</span>
-                            <span>À partir de 100 DH</span>
-                        </div>
-                        <a href="#reservation" class="session-link">Découvrir la séance <span>↗</span></a>
-                    </div>
-                </article>
+                <a href="#reservation" class="session-link">
+                    Découvrir la séance <span>↗</span>
+                </a>
 
             </div>
-        </section>
+        </article>
+
+    <?php endforeach; ?>
+</div>
+
 
         <!-- ABOUT -->
         <section class="about section-padding" id="apropos">
