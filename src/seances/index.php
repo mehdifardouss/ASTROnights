@@ -1,5 +1,19 @@
 
+
+
+
 <?php
+
+$images = [
+    'lune' => '../assets/images/gallery-moon.jpg',
+    'saturne' => '../assets/images/gallery-telescope.jpg',
+    'jupiter' => '../assets/images/gallery-galaxy.jpg',
+    'constellations' => '../assets/images/gallery-milkyway.jpg',
+    'galaxies' => '../assets/images/gallery-galaxy.jpg',
+    'astrophotographie' => '../assets/images/gallery-observatory.jpg',
+    'systeme' => '../assets/images/solieil.jpg'
+];
+
 
 require_once __DIR__ . '/../config/database.php';
 
@@ -120,10 +134,26 @@ $seances = $result->fetchAll(PDO::FETCH_ASSOC);
 <div class="session-grid">
     <?php foreach ($seances as $seance): ?>
 
+        <?php
+        if (str_contains($seance['titre'], 'Lune')) {
+            $image = $images['lune'];
+        } elseif (str_contains($seance['titre'], 'Saturne')) {
+            $image = $images['saturne'];
+        } elseif (str_contains($seance['titre'], 'Jupiter')) {
+            $image = $images['jupiter'];
+        } elseif (str_contains($seance['titre'], 'constellations')) {
+            $image = $images['constellations'];
+        } elseif (str_contains($seance['titre'], 'galaxies')) {
+            $image = $images['galaxies'];
+        } elseif (str_contains($seance['titre'], 'astrophotographie')) {
+            $image = $images['astrophotographie'];
+        } 
+        ?>
+
         <article class="session-card">
 
             <div class="session-image">
-                <img src="../assets/images/gallery-telescope.jpg" alt="Observation au télescope">
+                <img src="<?= $image ?>" alt="Observation au télescope">
             </div>
 
             <div class="session-info">
@@ -293,9 +323,9 @@ $seances = $result->fetchAll(PDO::FETCH_ASSOC);
                             <label for="session">Séance souhaitée</label>
                             <select id="session" name="session" required>
                                 <option value="">Sélectionner une séance</option>
-                                <option value="lune">À la découverte de la Lune</option>
-                                <option value="galaxies">Voyage dans les galaxies</option>
-                                <option value="cosmos">Les secrets du cosmos</option>
+                                <?php foreach($seances as $seance): ?>
+                                <option value="lune"><?= $seance['titre'] ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
 
