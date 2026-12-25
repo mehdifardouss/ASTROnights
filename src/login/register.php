@@ -5,45 +5,47 @@ require __DIR__ . '/../config/database.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $nom= $_POST['nom'];
-    $email= $_POST['email'];
-    $motdepasse= $_POST['mot_de_passe'];
-    $confirmermdps= $_POST['confirmation'];
+    $nom = $_POST['nom'];
+    $email = $_POST['email'];
+    $motdepasse = $_POST['mot_de_passe'];
+    $confirmermdps = $_POST['confirmation'];
 
-    if( $confirmermdps != $motdepasse)
-        {
-            $_SESSION['error_flash'] = 'The reservation is not set !!';
-             echo "errrrrrrror";
-             return;
-        }
-        $pdo-> beginTransaction();
-    try{
-        $email_query=$pdo->query("SELECT email FROM utilisateurs WHERE emial =:email;")->fetchALL(PDO::FETCH_ASSOC);
-        $nbr = count($email_query);
-        echo ($nbr);
-       if($email_query > 0){
+    if ($confirmermdps != $motdepasse) {
+        $_SESSION['error_flash'] = 'Les mots de passe ne correspondent pas !';
+        echo "erroe";
+        header("Location: register.php");
+        exit();
+    }
+    $pdo->beginTransaction();
+    try {
         
-       }
-
-        $reservation_query = " INSERT INTO utilisateurs ( nom,email,mot_de_passe) VALUES (:nom ,:email,:motdepasse)";
+        $email_query = $pdo->prepare("SELECT * FROM utilisateurs WHERE email = :email");
+        $email_query->execute(['email' => $email]);
+        if ($email_query->rowCount() > 0) {
+            $_SESSION['error_flash'] = 'Tu as deja un compte cree par cet email !';
+            header("Location: login.php");
+            exit();
+        }
+        $reservation_query = "INSERT INTO utilisateurs (nom, email, mot_de_passe) VALUES (:nom, :email, :motdepasse)";
         $statm = $pdo->prepare($reservation_query);
-
         $statm->execute([
             "nom" => $nom,
             "email" => $email,
-            "motdepasse" => $motdepasse,
+            "motdepasse" => $motdepasse
         ]);
+        $pdo->commit();
+        $_SESSION['succes_flash'] = 'Votre creation est faite avec succes !';
 
         header("Location: login.php");
-        exit();        
+        exit();
 
-    }
-    catch(PDOException $e) {
-        $pdo->rollback();
+    } catch (PDOException $e) {
+         $pdo->rollback();
         echo "Connection failed: " . $e->getMessage();
     }
 }
 ?>
+
 
 
 <!DOCTYPE html>
